@@ -13,8 +13,8 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@scalekit-sdk/node": "^2.1.8",
-    "better-sqlite3": "^11.10.0",
+    "@scalekit-sdk/node": "^2.24.0",
+    "better-sqlite3": "^13.2.0",
     "chargebee": "^3.25.0",
     "date-fns": "^2.30.0",
     "drizzle-orm": "^0.44.2",

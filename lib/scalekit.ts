@@ -10,13 +10,13 @@ let scalekitClient: ScalekitClient | null = null;
  */
 export function getScalekitClient(): ScalekitClient {
   if (!scalekitClient) {
-    const envUrl = process.env.SCALEKIT_ENV_URL;
+    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
     const clientId = process.env.SCALEKIT_CLIENT_ID;
     const clientSecret = process.env.SCALEKIT_CLIENT_SECRET;
 
     if (!envUrl || !clientId || !clientSecret) {
       throw new Error(
-        'Missing Scalekit configuration. Please set SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, and SCALEKIT_CLIENT_SECRET environment variables.'
+        'Missing Scalekit configuration. Please set SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, and SCALEKIT_CLIENT_SECRET environment variables.'
       );
     }
 
