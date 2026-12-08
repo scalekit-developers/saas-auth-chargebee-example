@@ -13,7 +13,7 @@ Scalekit provides auth and actions on behalf of users, with 600+ connectors and 
 
 ## Prerequisites
 
-- Node 18+
+- Node 22+ (`better-sqlite3` 13 needs it)
 - Scalekit environment with organization support (`oid` in access tokens)
 - Chargebee sandbox site with a Product Catalog 2.0 plan item price
 - LocalTunnel or ngrok for Scalekit + Chargebee webhooks during local dev
