@@ -39,3 +39,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# setup-saaskit leaves these behind
+.agents/
+skills-lock.json
+
