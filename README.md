@@ -1,8 +1,53 @@
-# Scalekit + Chargebee B2B billing reference app
+# Scalekit + Chargebee: Next.js billing → Chargebee
 
-Org-mode billing demo: Scalekit FSA auth, auth webhooks → Chargebee customers, hosted checkout, Chargebee webhooks → local subscription sync.
+Next.js reference app for organization billing: a user signs in with Scalekit, an organization webhook creates a Chargebee customer, and hosted checkout writes the subscription into a local SQLite database. Scalekit handles login, so the code never stores a token.
 
-Scalekit provides auth and actions on behalf of users, with 600+ connectors and 35,000+ tools.
+**Apps:** Chargebee · **Scalekit:** SSO, sessions
+
+## Run it with your agent
+
+Paste this into your coding agent (Claude Code, Codex, Cursor…). It clones the repo if you haven't:
+
+```text
+Run the Scalekit example at https://github.com/scalekit-developers/saas-auth-chargebee-example.
+If the current folder isn't this example in a clone of that repo, run
+`git clone https://github.com/scalekit-developers/saas-auth-chargebee-example.git` and `cd saas-auth-chargebee-example`.
+Then install Scalekit's setup skill there with
+`npx skills add scalekit-inc/authstack --skill setup-saaskit`,
+and follow "How to run this example" in that folder's AGENTS.md.
+```
+
+Your agent asks you to paste your Scalekit API credentials into `.env` yourself, so they never pass through the chat.
+
+**Expected result:** `GET /api/auth/login` returns an authorize URL. Signing in at http://localhost:3000/login with an `@example.com` address in a development environment stops at Scalekit's SSO simulator. After you submit that form, the app opens `/guide`. Checkout on `/billing` uses your Chargebee test site, and the simulator's Test Organization supplies the `oid` claim billing needs.
+
+Your agent reads [`AGENTS.md`](AGENTS.md) for the connections, env vars, expected output, safe-first-run rules and gotchas.
+
+## Prerequisites
+- Node.js 22+ (`better-sqlite3` 13 needs it) and npm
+- A Scalekit account, development environment
+- A [Chargebee test site](https://www.chargebee.com/docs/billing/2.0/getting-started/sites-intro) with a Product Catalog 2.0 item price, a test payment gateway, and [API keys](https://www.chargebee.com/docs/billing/2.0/site-configuration/api_keys)
+
+## Run it yourself
+Clone the repo:
+
+```bash
+git clone https://github.com/scalekit-developers/saas-auth-chargebee-example.git
+cd saas-auth-chargebee-example
+```
+
+1. In the Scalekit dashboard, add `http://localhost:3000/auth/callback` under Authentication → Redirect URLs.
+2. Create a Chargebee test site and copy its API keys (links above).
+3. Copy the env file and paste the three `SCALEKIT_ENVIRONMENT_URL`, `SCALEKIT_CLIENT_ID` and `SCALEKIT_CLIENT_SECRET` values. Leave `SCALEKIT_REDIRECT_URI`, `SCALEKIT_POST_LOGOUT_REDIRECT_URI`, `SCALEKIT_SCOPES` and `SCALEKIT_WEBHOOK_SECRET` at their samples. Fill in the Chargebee values.
+
+```bash
+cp .env.example .env
+npm install
+npm run db:push
+npm run dev
+```
+
+4. Open http://localhost:3000/login. Sign in with any `@example.com` address. The Test Organization sends you to the SSO simulator. After that, `/guide` shows the signed-in organization and `/billing` starts checkout on the test site.
 
 ## Status
 
